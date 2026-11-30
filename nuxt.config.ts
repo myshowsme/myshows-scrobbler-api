@@ -2,25 +2,6 @@
 // Локально переменная не задана и сайт живёт в корне.
 const baseURL = process.env.NUXT_APP_BASE_URL || '/'
 
-// Адреса страниц до появления английской версии — без префикса языка. На них уже
-// могут вести ссылки, поэтому по каждому кладём HTML-редирект на русскую страницу.
-// Список закрыт: новые страницы сразу живут под /ru/ и /en/.
-const legacyPaths = [
-  '/start/introduction',
-  '/start/quickstart',
-  '/start/authentication',
-  '/scrobbling/lifecycle',
-  '/scrobbling/endpoints',
-  '/scrobbling/request',
-  '/scrobbling/ids',
-  '/scrobbling/anime',
-  '/scrobbling/metadata',
-  '/scrobbling/response',
-  '/rules/errors',
-  '/rules/limits',
-  '/rules/trakt-simkl',
-]
-
 export default defineNuxtConfig({
   extends: ['docus'],
 
@@ -80,15 +61,9 @@ export default defineNuxtConfig({
     robotsTxt: false,
   },
 
-  // Nitro не добавляет baseURL к адресу редиректа, поэтому он прописан вручную.
-  routeRules: Object.fromEntries(
-    legacyPaths.map(path => [path, { redirect: `${baseURL}ru${path}` }]),
-  ),
-
   nitro: {
     prerender: {
       routes: [
-        ...legacyPaths,
         // На markdown-версии лендингов ссылается только llms.txt, а его краулер не
         // обходит — без явного указания эти файлы не генерируются.
         '/raw/ru.md',
