@@ -14,7 +14,7 @@ orientation: horizontal
 Scrobble API
 
 #description
-Scrobbling marks what users watch in real time. The player tells MyShows when the user starts watching, where they are now, and when they finish. The user doesn't have to mark anything by hand.
+Scrobbling marks what users watch in real time. The player tells MyShows when the user starts watching, where they are now, and when they finish. Views gather in the history on MyShows, and exact matches can get confirmed by themselves.
 
 #links
   :::u-button
@@ -99,7 +99,7 @@ The API is built for third-party developers: players, plugins, media servers, mo
   `POST /stop`
 
   #description
-  Progress has passed the threshold, and the view is marked in the user's profile.
+  Progress has passed 80%, and the view goes to the user's history for confirmation or gets confirmed by itself.
   :::
 ::
 
@@ -129,10 +129,10 @@ One payload for three services
   to: /en/scrobbling/ids
   ---
   #title
-  19 identifier types
+  Exact matching
 
   #description
-  IMDb, TMDB, TVDB, Kinopoisk, MAL, Shikimori, AniList and more. Send everything you know, and matching gets more reliable.
+  `myshowsId`, IMDb, TMDB and TVDB find the title unambiguously, and exact matches can get confirmed automatically.
   :::
 
   :::u-page-feature
@@ -144,7 +144,7 @@ One payload for three services
   Anime and absolute numbering
 
   #description
-  An absolute episode number without a season is a valid option. You don't need to convert it into a season and episode pair on your side.
+  An absolute episode number goes into `number_abs`. You don't need to convert it into a season and episode pair on your side.
   :::
 
   :::u-page-feature
