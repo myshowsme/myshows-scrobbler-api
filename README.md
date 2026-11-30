@@ -71,15 +71,16 @@ public/index.html           # редирект с корня на /ru или /en
 
 ## Обновление зависимостей
 
-- **Docus держим на 5.13.x.** В 5.14.0 появился `nuxt-agent-discovery`, который
-  падает на сборке, если у `site.url` есть путь, — а на Pages он есть
-  (`/myshows-scrobbler-api`). Обходы через `agentDiscovery.siteUrl` ломают canonical
-  и ссылки в `llms.txt`. Обновляться, когда модуль научится работать с подпапкой
-  или сайт переедет в корень своего домена.
-- **`mdast-util-to-markdown` закреплён на 2.1.2** через `overrides` в
-  `pnpm-workspace.yaml` — с 2.1.3 вместе с remark-mdc генерация `/llms-full.txt`
-  уходит в бесконечную рекурсию. Там же ссылки на issues, после закрытия которых
-  override можно убрать.
+- **Docus держим на 5.13.x.** В 5.14.0 появился `nuxt-agent-discovery`, который не
+  умеет работать, если у `site.url` есть путь, — а на Pages он есть
+  (`/myshows-scrobbler-api`). В 5.14 сборка падала; в 5.15.1 проходит, но в sitemap
+  путь удваивается (`/myshows-scrobbler-api/myshows-scrobbler-api/__sitemap__/…`), а
+  страницы и `raw/index.md` ссылаются на несгенерированные `.md`-версии,
+  `.well-known/api-catalog` и `/mcp`. Обходы через `agentDiscovery.siteUrl` ломают
+  canonical и ссылки в `llms.txt`. Обновляться, когда модуль научится работать с
+  подпапкой или сайт переедет в корень своего домена. Проверять сборкой с
+  `NUXT_APP_BASE_URL` и `NUXT_SITE_URL`, как в CI, и сравнением `sitemap.xml` и
+  списка файлов в `.output/public` с прошлой сборкой.
 - **Версия pnpm записана в `pnpm-lock.yaml`** (так делает pnpm 12). После смены
   `packageManager` в `package.json` нужно прогнать `pnpm install` и закоммитить
   lockfile, иначе `--frozen-lockfile` в CI упадёт.
