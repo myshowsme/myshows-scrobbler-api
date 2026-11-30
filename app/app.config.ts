@@ -95,5 +95,13 @@ export default defineAppConfig({
       primary: 'myshows',
       neutral: 'neutral',
     },
+    // Подпись разделителя Docus не переносит, и строка «Редактировать эту страницу или
+    // Сообщить о проблеме» под статьёй на телефоне выходит за экран. На узком экране
+    // ставим ссылки столбиком без «или», линии по бокам сжимаются.
+    separator: {
+      slots: {
+        container: 'shrink-0 max-w-[calc(100%-1.5rem)] max-sm:[&>div]:flex-col max-sm:[&>div>span]:hidden',
+      },
+    },
   },
 })
